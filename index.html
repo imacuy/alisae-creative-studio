@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f2e9" />
+  <meta name="description" content="Discover 3D-printed accessories, personalized keepsakes, and seasonal ornaments from Alisaé Creative Studio in Pila, Laguna." />
+  <link rel="icon" href="assets/studio/logo.webp" type="image/webp" />
+  <title>Alisaé Creative Studio | Little Details, Made Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f2e9;
+      --paper: #fffdf7;
+      --ink: #293a31;
+      --muted: #68736a;
+      --sage: #9eaf98;
+      --sage-dark: #71866f;
+      --line: #d9dfd2;
+      --rose: #d9a39a;
+      --shadow: 0 18px 50px rgba(41, 58, 49, .09);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .announcement {
+      padding: 9px 20px;
+      text-align: center;
+      background: var(--ink);
+      color: #f8f6ef;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 242, 233, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(113, 134, 111, .18);
+    }
+    .nav-wrap {
+      width: min(1180px, calc(100% - 48px));
+      margin: auto;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+    }
+    .brand-mark {
+      width: 39px; height: 39px;
+      border: 1px solid var(--sage-dark);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--sage-dark);
+    }
+    .brand-name { line-height: 1.15; }
+    .brand-name strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 17px;
+      letter-spacing: .02em;
+      font-weight: 600;
+    }
+    .brand-name span {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      color: #536157;
+      font-size: 12px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--sage-dark); }
+    .nav-social { display: flex; gap: 9px; }
+    .social-link {
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      transition: all .2s ease;
+    }
+    .social-link:hover { background: var(--ink); color: white; border-color: var(--ink); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 24px; }
+    .container { width: min(1180px, calc(100% - 48px)); margin: auto; }
+    .hero {
+      padding: 72px 0 82px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px; height: 420px;
+      border: 1px solid rgba(158, 175, 152, .42);
+      border-radius: 50%;
+      right: -240px; top: 20px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      align-items: center;
+      gap: 72px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--sage-dark);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--sage-dark); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 19px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(46px, 6vw, 76px);
+      line-height: 1.06;
+      letter-spacing: -.045em;
+      font-weight: 500;
+    }
+    h1 em { color: var(--sage-dark); font-weight: 500; }
+    .hero-copy {
+      max-width: 480px;
+      color: #68736a;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 21px;
+      border-radius: 3px;
+      border: 1px solid var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--ink); color: white; }
+    .btn-primary:hover { background: var(--sage-dark); border-color: var(--sage-dark); }
+    .btn-outline { color: var(--ink); background: transparent; }
+    .btn-outline:hover { background: var(--paper); }
+    .hero-note {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 35px; color: var(--muted); font-size: 11px;
+    }
+    .hero-art {
+      position: relative;
+      min-height: 485px;
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      grid-template-rows: 1fr .78fr;
+      gap: 15px;
+      align-items: stretch;
+    }
+    .hero-photo {
+      overflow: hidden;
+      border-radius: 46% 46% 4px 4px;
+      background: #e5e3d8;
+      box-shadow: var(--shadow);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-photo.one { grid-row: 1 / 3; min-height: 485px; }
+    .hero-photo.two { border-radius: 4px 4px 44% 4px; min-height: 225px; }
+    .hero-photo.three { border-radius: 4px 4px 4px 44%; min-height: 225px; }
+    .section { padding: 86px 0; }
+    .section-heading {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 24px; margin-bottom: 32px;
+    }
+    .section-heading h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(34px, 4vw, 48px);
+      letter-spacing: -.035em;
+      margin: 9px 0 0;
+    }
+    .section-heading p { max-width: 390px; color: var(--muted); font-size: 13px; margin-bottom: 5px; }
+    .shop-section { background: var(--paper); }
+    .shop-tools {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 18px; margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      min-width: 220px;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 2px;
+    }
+    .search-box span { color: var(--sage-dark); font-size: 17px; }
+    .search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 27px 18px;
+    }
+    .product-card {
+      min-width: 0;
+      border: 1px solid #e9e8df;
+      background: #fffefa;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .product-image {
+      position: relative;
+      aspect-ratio: 1 / .88;
+      overflow: hidden;
+      background: #eee9dd;
+    }
+    .product-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s ease; }
+    .product-card:hover .product-image img { transform: scale(1.045); }
+    .product-type {
+      position: absolute; top: 12px; left: 12px;
+      padding: 6px 9px;
+      background: rgba(255, 253, 247, .93);
+      color: var(--sage-dark);
+      font-size: 8px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .12em;
+    }
+    .product-info { padding: 16px 16px 17px; }
+    .product-info h3 {
+      font-family: var(--serif); font-weight: 600;
+      font-size: 17px; line-height: 1.3; margin: 0 0 7px;
+    }
+    .product-info p { color: var(--muted); font-size: 11px; line-height: 1.55; min-height: 34px; margin: 0 0 13px; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .inquire-label { color: var(--sage-dark); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .view-btn {
+      border: 0; background: transparent; color: var(--ink);
+      font-size: 10px; font-weight: 700; padding: 6px 0;
+      border-bottom: 1px solid var(--sage);
+    }
+    .view-btn:hover { color: var(--sage-dark); }
+    .empty-state { display: none; text-align: center; padding: 45px; color: var(--muted); }
+    .palette-section { background: #e9eee5; }
+    .palette-wrap {
+      display: grid; grid-template-columns: .8fr 1.2fr;
+      align-items: center; gap: 65px;
+    }
+    .palette-wrap h2 {
+      font-family: var(--serif); font-size: clamp(34px, 4vw, 46px);
+      line-height: 1.15; font-weight: 500; letter-spacing: -.03em;
+      margin: 10px 0 14px;
+    }
+    .palette-wrap p { color: #647168; font-size: 13px; line-height: 1.8; max-width: 360px; }
+    .swatch-panel {
+      background: rgba(255,253,247,.75);
+      border: 1px solid rgba(113,134,111,.22);
+      padding: 27px;
+    }
+    .swatch-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); margin-bottom: 17px; }
+    .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px 10px; }
+    .swatch { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .swatch-dot { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(41,58,49,.14); }
+    .swatch small { font-size: 9px; color: #59655c; line-height: 1.2; }
+    .about-section { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; align-items: center; }
+    .about-image { position: relative; padding: 0 24px 24px 0; }
+    .about-image img { width: 100%; aspect-ratio: 1.16 / 1; object-fit: cover; display: block; }
+    .about-image::after {
+      content: ""; position: absolute; right: 0; bottom: 0;
+      width: 62%; height: 62%; border: 1px solid var(--sage); z-index: -1;
+    }
+    .about-copy h2 { font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); line-height: 1.15; font-weight: 500; letter-spacing: -.03em; margin: 10px 0 18px; }
+    .about-copy p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .about-points { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 24px; }
+    .about-point { display: flex; align-items: center; gap: 8px; color: var(--sage-dark); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .about-point i { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); }
+    .contact-section { background: var(--ink); color: #f6f4ec; padding: 75px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .contact-section .eyebrow { color: #c1cfbb; }
+    .contact-section .eyebrow::before { background: #c1cfbb; }
+    .contact-section h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 4vw, 48px); line-height: 1.14; margin: 12px 0 16px; }
+    .contact-section p { color: #c3cbc2; font-size: 13px; max-width: 430px; line-height: 1.8; }
+    .contact-links { display: grid; gap: 12px; }
+    .contact-card {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 15px; padding: 17px 19px;
+      border: 1px solid rgba(255,255,255,.18);
+      transition: background .2s ease;
+    }
+    .contact-card:hover { background: rgba(255,255,255,.08); }
+    .contact-card strong { display: block; font-size: 12px; margin-bottom: 3px; }
+    .contact-card span { display: block; font-size: 10px; color: #b9c4b8; }
+    .site-footer { padding: 25px 0; background: #202e26; color: #aeb9ad; }
+    .footer-wrap { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-brand { font-family: var(--serif); color: #f6f4ec; font-size: 16px; }
+    .footer-copy { font-size: 10px; }
+    .footer-social { display: flex; gap: 16px; font-size: 10px; font-weight: 700; }
+    .footer-social a:hover { color: white; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(25, 36, 29, .62);
+    }
+    .modal-backdrop[open] { display: flex; }
+    .modal-backdrop {
+      width: 100%; height: 100%; max-width: none; max-height: none;
+      margin: 0; border: 0; background: transparent; color: var(--ink);
+    }
+    .modal-backdrop::backdrop { background: rgba(25, 36, 29, .68); }
+    body:has(.modal-backdrop[open]) { overflow: hidden; }
+    .modal {
+      position: relative; width: min(850px, 100%); max-height: 90vh;
+      overflow: auto; display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--paper); box-shadow: 0 30px 90px rgba(0,0,0,.22);
+    }
+    .modal-gallery { background: #eee9dd; min-height: 360px; }
+    .modal-gallery img { width: 100%; height: 100%; max-height: 540px; object-fit: cover; display: block; }
+    .modal-content { padding: 42px 35px; }
+    .modal-close {
+      position: absolute; right: 13px; top: 10px; z-index: 2;
+      border: 0; background: transparent; color: var(--ink); font-size: 27px;
+    }
+    .modal-kicker { color: var(--sage-dark); text-transform: uppercase; letter-spacing: .15em; font-size: 9px; font-weight: 700; }
+    .modal-content h3 { font-family: var(--serif); font-size: 30px; line-height: 1.2; font-weight: 500; margin: 10px 0 12px; }
+    .modal-content p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .detail-label { margin: 22px 0 9px; font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .15em; font-weight: 700; }
+    .detail-colors { display: flex; flex-wrap: wrap; gap: 8px; }
+    .detail-chip { padding: 6px 9px; border: 1px solid var(--line); border-radius: 2px; color: #59655c; font-size: 9px; }
+    .modal-content .btn { margin-top: 25px; width: 100%; }
+    .modal-thumbs { display: flex; gap: 8px; padding: 10px; background: #e7e4d9; }
+    .modal-thumbs button { width: 58px; height: 48px; padding: 0; border: 1px solid transparent; background: transparent; overflow: hidden; }
+    .modal-thumbs button.active { border-color: var(--sage-dark); }
+    .modal-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+    .studio-gallery { background: var(--paper); }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .gallery-tile { position: relative; overflow: hidden; background: #e9e5d9; }
+    .gallery-tile img { display: block; width: 100%; aspect-ratio: 1.18 / 1; object-fit: cover; transition: transform .45s ease; }
+    .gallery-tile:hover img { transform: scale(1.045); }
+    .gallery-tile span {
+      position: absolute; left: 12px; bottom: 12px; padding: 7px 10px;
+      background: rgba(255,253,247,.94); color: var(--ink);
+      font-family: var(--serif); font-size: 13px;
+    }
+    .how-section { background: #e9eee5; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+    .step-card {
+      padding: 26px; background: rgba(255,253,247,.78);
+      border: 1px solid rgba(113,134,111,.2); min-height: 190px;
+    }
+    .step-number { color: var(--sage-dark); font-family: var(--serif); font-size: 34px; line-height: 1; }
+    .step-card h3 { margin: 17px 0 8px; font-family: var(--serif); font-size: 19px; font-weight: 600; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .faq-section { background: var(--cream); }
+    .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+    .faq-intro h2 { font-family: var(--serif); font-size: clamp(34px, 4vw, 46px); line-height: 1.15; font-weight: 500; letter-spacing: -.03em; margin: 10px 0 14px; }
+    .faq-intro p { color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); padding: 17px 0; }
+    .faq-list summary { cursor: pointer; list-style: none; position: relative; padding-right: 30px; font-family: var(--serif); font-size: 16px; font-weight: 600; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; position: absolute; right: 2px; top: -3px; color: var(--sage-dark); font-family: var(--sans); font-size: 22px; font-weight: 400; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { margin: 10px 30px 0 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .contact-note { margin-top: 18px; padding: 13px 15px; border-left: 2px solid var(--sage); background: rgba(255,255,255,.07); color: #c3cbc2; font-size: 10px; line-height: 1.7; }
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .faq-layout { gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      .steps-grid, .faq-layout { grid-template-columns: 1fr; gap: 16px; }
+      .step-card { min-height: 0; padding: 22px; }
+      .gallery-grid { gap: 9px; }
+      .gallery-tile span { left: 7px; bottom: 7px; padding: 6px 7px; font-size: 11px; }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 17px; }
+      .hero-grid { gap: 35px; }
+      .hero-art { min-height: 420px; }
+      .hero-photo.one { min-height: 420px; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .swatches { grid-template-columns: repeat(4, 1fr); }
+      .palette-wrap, .about-grid { gap: 38px; }
+    }
+    @media (max-width: 940px) {
+      .announcement { font-size: 9px; }
+      .nav-wrap { width: min(100% - 32px, 1180px); min-height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        padding: 18px 24px 22px; background: var(--cream);
+        border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 17px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-social { display: none; }
+      .container { width: min(100% - 32px, 1180px); }
+      .hero { padding: 48px 0 60px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      h1 { font-size: clamp(46px, 13vw, 65px); }
+      .hero-art { min-height: 390px; gap: 10px; }
+      .hero-photo.one { min-height: 390px; }
+      .hero-photo.two, .hero-photo.three { min-height: 185px; }
+      .section { padding: 62px 0; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .shop-tools { align-items: stretch; }
+      .search-box { width: 100%; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+      .product-info { padding: 12px; }
+      .product-info h3 { font-size: 15px; }
+      .product-info p { font-size: 10px; min-height: 46px; }
+      .product-type { font-size: 7px; top: 8px; left: 8px; }
+      .palette-wrap, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      .swatch-panel { padding: 18px 14px; }
+      .swatches { grid-template-columns: repeat(3, 1fr); gap: 13px 6px; }
+      .swatch small { font-size: 8px; }
+      .about-image { padding: 0 14px 14px 0; }
+      .contact-section { padding: 60px 0; }
+      .modal { grid-template-columns: 1fr; max-height: 92vh; }
+      .modal-gallery { min-height: 250px; }
+      .modal-gallery img { max-height: 300px; }
+      .modal-content { padding: 26px 22px; }
+      .modal-content h3 { font-size: 25px; }
+      .footer-wrap { justify-content: center; text-align: center; }
+    }
+    @media (max-width: 380px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .product-image { aspect-ratio: 1.2 / 1; }
+      .swatches { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    :root {
+      --sage-dark: #526950;
+      --muted: #546258;
+      --shadow: 0 18px 45px rgba(41, 58, 49, .12);
+    }
+    [id] { scroll-margin-top: 6rem; }
+    :focus-visible { outline: 2px solid #687f5d; outline-offset: 4px; }
+    .skip-link {
+      position: fixed; top: 12px; left: 12px; z-index: 30;
+      padding: 10px 16px; border-radius: 8px; background: var(--paper);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: none; }
+    .nav-wrap { gap: 14px; }
+    .nav-links a { font-size: .875rem; }
+    .nav-links { gap: clamp(12px, 2vw, 28px); }
+    .menu-toggle, .btn, .filter-btn { min-height: 44px; }
+    .menu-toggle {
+      padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px;
+      font-size: .875rem; font-weight: 700;
+    }
+    .hero {
+      background: radial-gradient(ellipse at 81% 39%, #e2e8dc 0%, transparent 57%),
+        linear-gradient(150deg, #fbf7ec, var(--cream));
+    }
+    .hero-copy, .section-heading p, .about-copy p, .palette-wrap p,
+    .step-card p, .faq-intro p, .faq-list details p, .contact-section p, .modal-content p {
+      font-size: 1rem;
+    }
+    .eyebrow, .hero-note { font-size: .8125rem; }
+    .hero-art { height: clamp(420px, 42vw, 510px); min-height: 0; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+    .hero-photo.one { min-height: 0; border-radius: 48% 48% 22px 22px; }
+    .hero-photo.two, .hero-photo.three { border-radius: 22px; min-height: 0; }
+    .hero-photo { border: 4px solid rgba(255, 253, 247, .75); }
+    .btn {
+      padding: 11px 19px; border-radius: 999px; font-size: .875rem;
+      letter-spacing: 0; text-transform: none;
+    }
+    .hero-note { margin-top: 22px; }
+    .shop-tools { margin-bottom: 12px; }
+    .filter-btn {
+      font-size: .875rem; letter-spacing: 0; text-transform: none;
+      transition: background-color .2s, color .2s, border-color .2s;
+    }
+    .search-box {
+      min-height: 46px; border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 15px; background: white;
+    }
+    .search-box:focus-within { outline: 2px solid #687f5d; outline-offset: 2px; }
+    .search-box input { font-size: 1rem; outline: none; }
+    .result-count { margin: 0 0 16px; color: var(--muted); font-size: .875rem; }
+    .product-card { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; }
+    .product-info { display: flex; flex: 1; flex-direction: column; gap: 6px; }
+    .product-info h3 { font-size: 1.2rem; margin: 0; }
+    .product-info p { font-size: .9375rem; min-height: 0; margin: 0 0 8px; }
+    .product-type {
+      position: static; align-self: flex-start; padding: 0; background: transparent;
+      font-size: .75rem; text-transform: none; letter-spacing: .035em;
+    }
+    .product-bottom { margin-top: auto; align-items: flex-start; flex-direction: column; gap: 4px; }
+    .inquire-label {
+      font-size: .8125rem; text-transform: none; letter-spacing: 0; font-weight: 500;
+    }
+    .view-btn {
+      padding: 8px 13px; min-height: 44px; border: 1px solid var(--line);
+      border-radius: 999px; background: #edf2e9; font-size: .875rem;
+      transition: background-color .2s, color .2s;
+    }
+    .product-bottom .view-btn { width: 100%; }
+    .view-btn:hover { background: var(--ink); color: var(--paper); }
+    .empty-state .view-btn { display: block; margin: 14px auto 0; }
+    .gallery-tile, .step-card, .swatch-panel, .contact-card { border-radius: 16px; }
+    .swatches { grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); }
+    .swatch small { font-size: .8125rem; }
+    .contact-card strong, .contact-card span, .contact-note, .detail-chip { font-size: .875rem; }
+    .modal { border-radius: 20px; max-height: 90dvh; }
+    .modal-close {
+      display: grid; place-items: center; width: 44px; height: 44px;
+      border: 1px solid var(--line); border-radius: 50%;
+      background: var(--paper); line-height: 1;
+    }
+    .modal-gallery { min-height: 0; }
+    .modal-gallery img { height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+    .modal-kicker, .detail-label { font-size: .8125rem; }
+    .modal-thumbs:empty { display: none; }
+    @media (max-width: 940px) {
+      .nav-links a { display: flex; align-items: center; width: 100%; min-height: 44px; }
+      .nav-links { gap: 2px; }
+      .hero-art { min-height: 0; height: clamp(260px, 83vw, 420px); }
+      .hero-photo.one { min-height: 0; }
+      .product-info h3 { font-size: 1.075rem; }
+    }
+    @media (max-width: 680px) {
+      .modal-content { padding-top: 24px; }
+      .modal-backdrop { padding: 12px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-grid > :first-child { animation: arrive .65s ease-out both; }
+      .hero-photo { animation: arrive .7s ease-out both; }
+      .hero-photo.two { animation-delay: .10s; }
+      .hero-photo.three { animation-delay: .18s; }
+      .reveal { animation: arrive .48s ease-out both; }
+      .modal-backdrop[open] .modal { animation: arrive .22s ease-out both; }
+      @keyframes arrive {
+        from { opacity: .35; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .btn:hover, .product-card:hover, .product-card:hover img, .gallery-tile:hover img { transform: none; }
+    }
+
+    .brand-mark {
+      display: block; flex: 0 0 auto; width: 48px; height: 48px;
+      border: 0; object-fit: cover;
+    }
+    .about-image img { border-radius: 20px; }
+    .gallery-group + .gallery-group { margin-top: 38px; }
+    .gallery-group h3 {
+      font: 600 1.45rem var(--serif);
+      margin: 0 0 14px;
+    }
+    .gallery-tile {
+      display: flex; flex-direction: column;
+      background: var(--cream); border: 1px solid var(--line);
+    }
+    .gallery-tile span {
+      position: static; flex: 1; z-index: 1;
+      padding: 10px 13px; background: var(--cream);
+      font: 600 .875rem/1.35 var(--sans);
+    }
+    @media (min-width: 901px) {
+      .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .gallery-tile { padding: 0; width: 100%; color: var(--ink); text-align: left; }
+    .photo-preview {
+      position: relative;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      width: max-content;
+      max-width: 100%;
+      max-height: 100%;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .photo-preview img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: min(75dvh, 900px);
+      margin: auto;
+      object-fit: contain;
+    }
+    .photo-preview figcaption { padding: 12px 16px; text-align: center; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="announcement">Thoughtful 3D-printed pieces · Pila, Laguna</div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Alisaé Creative Studio home">
+        <img class="brand-mark" src="assets/studio/logo.webp" width="48" height="48" alt="" />
+        <span class="brand-name"><strong>Alisaé Creative Studio</strong><span>Little details, made personal</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Catalog</a>
+        <a href="#about">Our Studio</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#how-to-order">How to Inquire</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-social">
+        <a class="social-link" href="https://www.facebook.com/alisaecreativestudio/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a class="social-link" href="https://www.instagram.com/alisaecreativestudio/?hl=en" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Alisaé Creative Studio</div>
+          <h1>Little details.<br><em>Made personal.</em></h1>
+          <p class="hero-copy">Discover thoughtfully designed 3D-printed accessories, personalized keepsakes, and festive ornaments — little pieces made to add character to everyday moments.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shop">Explore the catalog</a>
+            <a class="btn btn-outline" href="https://www.facebook.com/alisaecreativestudio/" target="_blank" rel="noopener">Message the studio</a>
+          </div>
+          <div class="hero-note"> Based in Pila, Laguna, Philippines</div>
+        </div>
+        <div class="hero-art" aria-label="Featured Alisaé Creative Studio products">
+          <div class="hero-photo one"><img src="assets/studio/bag-tags.webp" alt="Colorful personalized bag tags" fetchpriority="high" /></div>
+          <div class="hero-photo two"><img src="assets/studio/assorted-holiday-ornaments.webp" alt="An assortment of personalized holiday ornaments" /></div>
+          <div class="hero-photo three"><img src="assets/studio/personalized-ribbon-ornaments.webp" alt="Personalized Christmas ornaments topped with red ribbons" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">The collection</div>
+            <h2>Find your little favorite.</h2>
+          </div>
+          <p>Browse the catalog, explore available options, and message the studio for current prices and ordering details.</p>
+        </div>
+        <div class="shop-tools">
+          <div class="filters" id="filters" role="group" aria-label="Product categories">
+            <button class="filter-btn active" data-filter="All" aria-pressed="true">All pieces</button>
+            <button class="filter-btn" data-filter="Everyday" aria-pressed="false">Everyday</button>
+            <button class="filter-btn" data-filter="Personalized" aria-pressed="false">Personalized</button>
+            <button class="filter-btn" data-filter="Seasonal" aria-pressed="false">Seasonal</button>
+            <button class="filter-btn" data-filter="Keepsakes" aria-pressed="false">Keepsakes</button>
+          </div>
+          <label class="search-box"><span>⌕</span><input id="productSearch" type="search" placeholder="Search the catalog..." aria-label="Search products" /></label>
+        </div>
+        <p class="result-count" id="resultCount" role="status"></p>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state" id="emptyState">No products match your search and category. <button class="view-btn" id="resetFilters">Clear filters and search</button></div>
+      </div>
+    </section>
+
+    <section class="section palette-section">
+      <div class="container palette-wrap">
+        <div>
+          <div class="eyebrow">A color for every mood</div>
+          <h2>Make it yours, in your favorite shade.</h2>
+          <p>Many of the everyday pieces are listed with a range of color choices. Availability may vary, so ask the studio about your preferred shade when you inquire.</p>
+        </div>
+        <div class="swatch-panel">
+          <div class="swatch-title">Available colors in the catalog</div>
+          <div class="swatches" id="colorSwatches"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="assets/studio/studio-ornament-orders.webp" alt="Personalized Christmas ornaments arranged together on a table" loading="lazy" />
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">A little about the studio</div>
+          <h2>Creative pieces for everyday moments.</h2>
+          <p>Alisaé Creative Studio offers 3D-printed accessories and keepsakes, from practical everyday pieces to personalized tags and seasonal ornaments. Explore the catalog to see the styles, colors, and sizes currently featured.</p>
+          <p>Have a product in mind? Send a message through Facebook or Instagram to ask about pricing, availability, and order details.</p>
+          <div class="about-points">
+            <span class="about-point"><i></i> 3D-printed products</span>
+            <span class="about-point"><i></i> Color options</span>
+            <span class="about-point"><i></i> Pila, Laguna</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section studio-gallery" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">A closer look</div>
+            <h2>Small pieces, lovely details.</h2>
+          </div>
+          <p>See personalized pieces, seasonal keepsakes, and a look at how orders come together in the studio.</p>
+        </div>
+        <div class="gallery-group">
+          <h3>Personalized pieces</h3>
+          <div class="gallery-grid">
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Personalized bag tags">
+              <img src="assets/studio/bag-tags.webp" alt="" loading="lazy" decoding="async" />
+              <span>Personalized bag tags</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Clickers">
+              <img src="assets/studio/clickers.webp" alt="" loading="lazy" decoding="async" />
+              <span>Clickers</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Crochet ribbon bag charms">
+              <img src="assets/studio/crochet-bows.webp" alt="" loading="lazy" decoding="async" />
+              <span>Crochet ribbon bag charms</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Personalized mini pouches">
+              <img src="assets/studio/mini-pouches.webp" alt="" loading="lazy" decoding="async" />
+              <span>Personalized mini pouches</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Custom coasters">
+              <img src="assets/studio/coasters.webp" alt="" loading="lazy" decoding="async" />
+              <span>Custom coasters</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Engraved chopping boards">
+              <img src="assets/studio/engraved-chopping-boards.webp" alt="" loading="lazy" decoding="async" />
+              <span>Engraved chopping boards</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Engraved pens">
+              <img src="assets/studio/pens.webp" alt="" loading="lazy" decoding="async" />
+              <span>Engraved pens</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Katinko pod holders">
+              <img src="assets/studio/pod-holders.webp" alt="" loading="lazy" decoding="async" />
+              <span>Katinko pod holders</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Pickleball Katinko holder">
+              <img src="assets/studio/pickleball-holder.webp" alt="" loading="lazy" decoding="async" />
+              <span>Pickleball Katinko holder</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: T-shirt, cape, and apron printing">
+              <img src="assets/studio/custom-printing.webp" alt="" loading="lazy" decoding="async" />
+              <span>T-shirt, cape, and apron printing</span>
+            </button>
+          </div>
+        </div>
+        <div class="gallery-group">
+          <h3>Ornaments and keepsakes</h3>
+          <div class="gallery-grid">
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: 3-inch and 6-inch Christmas ornaments">
+              <img src="assets/studio/ornament-sizes.webp" alt="" loading="lazy" decoding="async" />
+              <span>3-inch and 6-inch Christmas ornaments</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: 9-inch Christmas wreath">
+              <img src="assets/studio/wreath.webp" alt="" loading="lazy" decoding="async" />
+              <span>9-inch Christmas wreath</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Bride and groom ornament">
+              <img src="assets/studio/bride-and-groom.webp" alt="" loading="lazy" decoding="async" />
+              <span>Bride and groom ornament</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Personalized ribbon ornaments">
+              <img src="assets/studio/personalized-ribbon-ornaments.webp" alt="" loading="lazy" decoding="async" />
+              <span>Personalized ribbon ornaments</span>
+            </button>
+          </div>
+        </div>
+        <div class="gallery-group" id="behind-the-scenes">
+          <h3>Behind the scenes</h3>
+          <div class="gallery-grid">
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Sorting personalized ornaments">
+              <img src="assets/studio/sorting-orders.webp" alt="" loading="lazy" decoding="async" />
+              <span>Sorting personalized ornaments</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Finished holiday orders">
+              <img src="assets/studio/completed-orders.webp" alt="" loading="lazy" decoding="async" />
+              <span>Finished holiday orders</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Cream, pastel rainbow, matcha green, and stone blue filament">
+              <img src="assets/studio/filament-colors.webp" alt="" loading="lazy" decoding="async" />
+              <span>Cream, pastel rainbow, matcha green, and stone blue filament</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: 120 bag tags in wine burgundy and dark blue">
+              <img src="assets/studio/wine-and-blue-bag-tag-order.webp" alt="" loading="lazy" decoding="async" />
+              <span>120 bag tags in wine burgundy and dark blue</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: 50 Christmas wreaths ready to ship">
+              <img src="assets/studio/christmas-wreath-order.webp" alt="" loading="lazy" decoding="async" />
+              <span>50 Christmas wreaths ready to ship</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Holiday ornaments and supplies">
+              <img src="assets/studio/assorted-holiday-ornaments.webp" alt="" loading="lazy" decoding="async" />
+              <span>Holiday ornaments and supplies</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Packaged studio orders">
+              <img src="assets/studio/packaged-studio-orders.webp" alt="" loading="lazy" decoding="async" />
+              <span>Packaged studio orders</span>
+            </button>
+            <button class="gallery-tile" type="button" aria-haspopup="dialog" aria-label="View full photo: Letter clickers in purple and blue">
+              <img src="assets/studio/letter-clickers.webp" alt="" loading="lazy" decoding="async" />
+              <span>Letter clickers in purple and blue</span>
+            </button>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:28px;">
+          <a class="btn btn-outline" href="https://www.instagram.com/alisaecreativestudio/?hl=en" target="_blank" rel="noopener">Visit our Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how-to-order">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Your inquiry, made simple</div>
+            <h2>How to get started.</h2>
+          </div>
+          <p>Have a favorite piece? Follow these simple steps to ask about current pricing, options, and availability.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">01</div>
+            <h3>Explore the catalog</h3>
+            <p>Browse the products and note the item you are interested in, along with any color or size options listed.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">02</div>
+            <h3>Share your preferences</h3>
+            <p>Prepare the product name, preferred color, size, and any personalization details you would like to ask about.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">03</div>
+            <h3>Message the studio</h3>
+            <p>Send your inquiry through Facebook or Instagram. The studio can confirm current price, availability, and order details.</p>
+          </article>
+        </div>
+        <div style="text-align:center; margin-top:30px;">
+          <a class="btn btn-primary" href="https://www.facebook.com/alisaecreativestudio/" target="_blank" rel="noopener">Send an inquiry</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <div class="eyebrow">A few helpful notes</div>
+          <h2>Frequently asked questions.</h2>
+          <p>Here are a few details from the product catalog and the best way to confirm information before placing an order.</p>
+          <a class="btn btn-outline" href="https://www.facebook.com/alisaecreativestudio/" target="_blank" rel="noopener">Ask us directly</a>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>How can I ask for product prices?</summary>
+            <p>Prices are not listed in the current online catalog. Please message Alisaé Creative Studio through Facebook or Instagram for current pricing.</p>
+          </details>
+          <details>
+            <summary>Can I choose a color?</summary>
+            <p>The catalog lists color options for Clickers, Pocket Phone Stands, Katinko Pod Holder Keychains, Bag/Luggage Tags, and Ribbon Bag Charms. Please confirm which colors are currently available with the studio.</p>
+          </details>
+          <details>
+            <summary>What sizes are available for the Katinko Pod Holder Keychain?</summary>
+            <p>The product catalog lists two sizes: 3g and 10g. Ask the studio to confirm availability for your preferred size.</p>
+          </details>
+          <details>
+            <summary>Can I ask about personalized designs?</summary>
+            <p>The catalog shows personalized examples for items such as Bag/Luggage Tags and ornaments. Message the studio with your idea to ask what personalization options are available.</p>
+          </details>
+          <details>
+            <summary>Where is Alisaé Creative Studio located?</summary>
+            <p>The studio is listed in Pila, Laguna, Philippines. Use the location link in the Contact section for directions.</p>
+          </details>
+          <details>
+            <summary>Do you offer delivery, and what payment methods do you accept?</summary>
+            <p>Delivery arrangements and payment methods are not specified in the product catalog. Please contact the studio directly to confirm these details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow">Let's connect</div>
+          <h2>Found something you love?</h2>
+          <p>For prices, availability, delivery and payment details, and order inquiries, reach out to Alisaé Creative Studio through its social pages. Visit the studio's location in Pila, Laguna.</p>
+          <div class="contact-note">Product photos and listed options are based on the supplied catalog. Please confirm current availability and order details directly with the studio.</div>
+        </div>
+        <div class="contact-links">
+          <a class="contact-card" href="https://www.facebook.com/alisaecreativestudio/" target="_blank" rel="noopener">
+            <div><strong>Facebook</strong><span>Message us about your order</span></div>
+          </a>
+          <a class="contact-card" href="https://www.instagram.com/alisaecreativestudio/?hl=en" target="_blank" rel="noopener">
+            <div><strong>Instagram</strong><span>See more from the studio</span></div>
+          </a>
+          <a class="contact-card" href="https://www.bing.com/maps/default.aspx?v=2&pc=FACEBK&mid=8100&where1=14.23498%2C%20121.36342&FORM=FBKPL1&name=Laguna%2C%20Pila%2C%20Philippines&mkt=en-US" target="_blank" rel="noopener">
+            <div><strong>Pila, Laguna, Philippines</strong><span>Open location in maps</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">Alisaé Creative Studio</div>
+      <div class="footer-copy">© <span id="year"></span> Alisaé Creative Studio. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/alisaecreativestudio/" target="_blank" rel="noopener">FACEBOOK</a>
+        <a href="https://www.instagram.com/alisaecreativestudio/?hl=en" target="_blank" rel="noopener">INSTAGRAM</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal-backdrop" id="productModal" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" autofocus aria-label="Close product details">×</button>
+      <div>
+        <div class="modal-gallery"><img id="modalImage" alt="" /></div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-content">
+        <div class="modal-kicker" id="modalCategory"></div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
+        <div id="modalOptions"></div>
+        <a class="btn btn-primary" href="https://www.facebook.com/alisaecreativestudio/" target="_blank" rel="noopener">Inquire on Facebook</a>
+      </div>
+    </div>
+  </dialog>
+
+
+  <dialog class="modal-backdrop" id="photoDialog" aria-labelledby="photoCaption">
+    <figure class="photo-preview">
+      <button class="modal-close" id="photoClose" type="button" aria-label="Close photo" autofocus>×</button>
+      <img id="previewPhoto" alt="" />
+      <figcaption id="photoCaption"></figcaption>
+    </figure>
+  </dialog>
+
+  <script>
+    const facebookUrl = "https://www.facebook.com/alisaecreativestudio/";
+    const commonColors = [
+      "Black", "Matte Brown", "Army Beige", "White", "Coral", "Pink", "Red", "Yellow",
+      "Mint Green", "Sage Green", "Green", "Sky Blue", "Dark Blue", "Marine Blue",
+      "Light Purple", "Sakura Pink", "Fuschia Pink", "Wine Burgundy"
+    ];
+    const ribbonColors = ["Brown", "Beige", "Sage Green", "Blue", "White", "Pink"];
+    const colorHex = {
+      "Black":"#171717", "Matte Brown":"#80614e", "Army Beige":"#d9c5a5", "White":"#faf9f5",
+      "Coral":"#ef7c73", "Pink":"#e78ca5", "Red":"#d92736", "Yellow":"#f4d53d",
+      "Mint Green":"#cce8d4", "Sage Green":"#9eaf98", "Green":"#279d7e", "Sky Blue":"#9cccf0",
+      "Dark Blue":"#273d68", "Marine Blue":"#3976b8", "Light Purple":"#b99be7",
+      "Sakura Pink":"#eab2cd", "Fuschia Pink":"#d51a7d", "Wine Burgundy":"#75273f",
+      "Brown":"#805342", "Beige":"#e0c9a6", "Blue":"#6487aa"
+    };
+
+    const products = [
+      {
+        id:"clickers", name:"Clickers", category:"Everyday",
+        description:"Compact clickers shown in the catalog with a broad selection of color options.",
+        image:"assets/studio/clickers.webp", gallery:["assets/studio/clickers.webp","assets/clickers.jpg"], colors:commonColors
+      },
+      {
+        id:"phone-stand", name:"Pocket Phone Stand", category:"Everyday",
+        description:"A pocket-size phone stand. The catalog includes several product views and color choices.",
+        image:"assets/pocket-phone-stand-1.jpg",
+        gallery:["assets/pocket-phone-stand-1.jpg","assets/pocket-phone-stand-2.jpg","assets/pocket-phone-stand-3.jpg"],
+        colors:commonColors
+      },
+      {
+        id:"katinko", name:"Katinko Pod Holder Keychain", category:"Personalized",
+        description:"A keychain-style pod holder shown in the catalog in two available sizes.",
+        image:"assets/studio/pod-holders.webp",
+        gallery:["assets/studio/pod-holders.webp","assets/katinko-holder-1.jpg","assets/katinko-holder-2.jpg","assets/katinko-holder-3.jpg"],
+        colors:commonColors, sizes:["3g","10g"]
+      },
+      {
+        id:"bag-tag", name:"Bag / Luggage Tag", category:"Personalized",
+        description:"Bag and luggage tags with name examples featured in the catalog.",
+        image:"assets/studio/bag-tags.webp",
+        gallery:["assets/studio/bag-tags.webp","assets/bag-tag-1.jpg","assets/bag-tag-2.jpg","assets/bag-tag-3.jpg"],
+        colors:commonColors
+      },
+      {
+        id:"ribbon-charm", name:"Ribbon Bag Charm", category:"Everyday",
+        description:"A ribbon-shaped bag charm available in six color choices.",
+        image:"assets/ribbon-charm-1.jpg",
+        gallery:["assets/ribbon-charm-1.jpg","assets/ribbon-charm-2.jpg","assets/ribbon-charm-3.jpg","assets/ribbon-charm-4.jpg"],
+        colors:ribbonColors
+      },
+      {
+        id:"reindeer-santa", name:"Reindeer with Santa Hat", category:"Seasonal",
+        description:"A festive reindeer ornament with a Santa hat.",
+        image:"assets/studio/reindeer-santa-hat.webp", gallery:["assets/studio/reindeer-santa-hat.webp"]
+      },
+      {
+        id:"reindeer-beanie", name:"Reindeer with Beanie", category:"Seasonal",
+        description:"A festive reindeer ornament wearing a beanie.",
+        image:"assets/studio/reindeer-beanie.webp", gallery:["assets/studio/reindeer-beanie.webp"]
+      },
+      {
+        id:"reindeer-bow", name:"Reindeer with Bow", category:"Seasonal",
+        description:"A festive reindeer ornament with a bow detail.",
+        image:"assets/reindeer-bow.jpg", gallery:["assets/reindeer-bow.jpg"]
+      },
+      {
+        id:"wreath", name:"Christmas Wreath", category:"Seasonal",
+        description:"A Christmas wreath ornament, with a name example shown in the catalog.",
+        image:"assets/studio/wreath.webp", gallery:["assets/studio/wreath.webp","assets/christmas-wreath.jpg"]
+      },
+      {
+        id:"mittens", name:"Mittens", category:"Seasonal",
+        description:"A mitten-shaped Christmas ornament.",
+        image:"assets/studio/mittens.webp", gallery:["assets/studio/mittens.webp"]
+      },
+      {
+        id:"socks", name:"Christmas Socks", category:"Seasonal",
+        description:"A Christmas stocking ornament.",
+        image:"assets/studio/christmas-socks.webp", gallery:["assets/studio/christmas-socks.webp"]
+      },
+      {
+        id:"santa", name:"Santa Claus", category:"Seasonal",
+        description:"A Santa Claus ornament.",
+        image:"assets/studio/santa-claus.webp", gallery:["assets/studio/santa-claus.webp"]
+      },
+      {
+        id:"candy-cane", name:"Candy Cane", category:"Seasonal",
+        description:"A candy cane ornament with a bow detail.",
+        image:"assets/studio/candy-cane.webp", gallery:["assets/studio/candy-cane.webp"]
+      },
+      {
+        id:"paw", name:"Paw", category:"Keepsakes",
+        description:"A paw-shaped ornament with a name example shown in the catalog.",
+        image:"assets/paw-ornament.jpg", gallery:["assets/paw-ornament.jpg"]
+      },
+      {
+        id:"mrs-claus", name:"Mrs. Claus", category:"Seasonal",
+        description:"A Mrs. Claus ornament.",
+        image:"assets/mrs-claus.jpg", gallery:["assets/mrs-claus.jpg"]
+      },
+      {
+        id:"bride-groom", name:"Bride and Groom", category:"Keepsakes",
+        description:"A keepsake ornament featuring a bride-and-groom design.",
+        image:"assets/studio/bride-and-groom.webp", gallery:["assets/studio/bride-and-groom.webp","assets/bride-groom.jpg"]
+      }
+    ];
+
+    const grid = document.getElementById("productGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+    const searchInput = document.getElementById("productSearch");
+    let activeFilter = "All";
+
+    const filters = document.getElementById("filters");
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+
+    function renderProducts(animate = false) {
+      const term = searchInput.value.trim().toLowerCase();
+      const filtered = products.filter(product => {
+        const matchesFilter = activeFilter === "All" || product.category === activeFilter;
+        const matchesSearch = (product.name + " " + product.category + " " + product.description).toLowerCase().includes(term);
+        return matchesFilter && matchesSearch;
+      });
+      grid.innerHTML = filtered.map(product => `
+        <article class="product-card">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <span class="product-type">${product.category}</span>
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <div class="product-bottom">
+              <span class="inquire-label">Ask for pricing</span>
+              <button class="view-btn" data-product="${product.id}" aria-label="View details for ${product.name}">View details</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      emptyState.style.display = filtered.length ? "none" : "block";
+      resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "piece" : "pieces"}`;
+      if (animate && motion.matches) {
+        grid.animate([{ opacity: .5, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }],
+          { duration: 220, easing: "ease-out" });
+      }
+    }
+
+    function selectFilter(value) {
+      activeFilter = value;
+      filters.querySelectorAll("[data-filter]").forEach(button => {
+        const selected = button.dataset.filter === value;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", selected);
+      });
+      renderProducts(true);
+    }
+
+    filters.addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (button && button.dataset.filter !== activeFilter) selectFilter(button.dataset.filter);
+    });
+    searchInput.addEventListener("input", () => renderProducts());
+    document.getElementById("resetFilters").addEventListener("click", () => {
+      searchInput.value = "";
+      selectFilter("All");
+      searchInput.focus();
+    });
+    grid.addEventListener("click", event => {
+      const button = event.target.closest("[data-product]");
+      if (button) openProduct(button.dataset.product);
+    });
+
+    function renderSwatches() {
+      document.getElementById("colorSwatches").innerHTML = commonColors.map(color => `
+        <div class="swatch"><span class="swatch-dot" style="background:${colorHex[color] || "#ccc"}"></span><small>${color}</small></div>
+      `).join("");
+    }
+
+
+    const photoDialog = document.getElementById("photoDialog");
+    const previewPhoto = document.getElementById("previewPhoto");
+    const photoCaption = document.getElementById("photoCaption");
+    document.getElementById("gallery").addEventListener("click", event => {
+      const tile = event.target.closest(".gallery-tile");
+      if (!tile) return;
+      photoCaption.textContent = tile.querySelector("span").textContent;
+      previewPhoto.src = tile.querySelector("img").src;
+      photoDialog.showModal();
+    });
+    document.getElementById("photoClose").addEventListener("click", () => photoDialog.close());
+    photoDialog.addEventListener("click", event => {
+      if (event.target === photoDialog) photoDialog.close();
+    });
+
+    const modal = document.getElementById("productModal");
+    const modalImage = document.getElementById("modalImage");
+    function openProduct(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+      document.getElementById("modalCategory").textContent = product.category;
+      document.getElementById("modalTitle").textContent = product.name;
+      document.getElementById("modalDescription").textContent = product.description + " Prices and availability are confirmed directly by the studio.";
+      modalImage.src = product.gallery[0];
+      modalImage.alt = product.name;
+      const thumbs = document.getElementById("modalThumbs");
+      thumbs.innerHTML = product.gallery.length > 1 ? product.gallery.map((src, index) => `
+        <button class="${index === 0 ? "active" : ""}" data-image="${src}" aria-label="View product photo ${index + 1}" aria-pressed="${index === 0}">
+          <img src="${src}" alt="" />
+        </button>
+      `).join("") : "";
+      thumbs.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          modalImage.src = button.dataset.image;
+          thumbs.querySelectorAll("button").forEach(item => {
+            item.classList.toggle("active", item === button);
+            item.setAttribute("aria-pressed", item === button);
+          });
+        });
+      });
+      const options = document.getElementById("modalOptions");
+      let optionMarkup = "";
+      if (product.colors && product.colors.length) {
+        optionMarkup += `<div class="detail-label">Available colors listed</div><div class="detail-colors">${product.colors.map(color => `<span class="detail-chip">${color}</span>`).join("")}</div>`;
+      }
+      if (product.sizes && product.sizes.length) {
+        optionMarkup += `<div class="detail-label">Available sizes</div><div class="detail-colors">${product.sizes.map(size => `<span class="detail-chip">${size}</span>`).join("")}</div>`;
+      }
+      options.innerHTML = optionMarkup || `<div class="detail-label">Ordering details</div><p>Message the studio for current options and availability.</p>`;
+      modal.showModal();
+      modal.querySelector(".modal").scrollTop = 0;
+    }
+
+    document.getElementById("modalClose").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    function setMenu(open) {
+      navLinks.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", open);
+    }
+    menuToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+    navLinks.addEventListener("click", event => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+    window.matchMedia("(max-width: 940px)").addEventListener("change", () => setMenu(false));
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          if (motion.matches) target.classList.add("reveal");
+          observer.unobserve(target);
+        });
+      }, { threshold: .15 });
+      document.querySelectorAll(".section-heading, .about-copy, .faq-intro, .swatch-panel, .step-card")
+        .forEach(element => observer.observe(element));
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderProducts();
+    renderSwatches();
+  </script>
+</body>
+</html>
